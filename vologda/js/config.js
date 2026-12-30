@@ -1,7 +1,7 @@
 window.SITE_CONFIG = {
   niche: 'epilyaciya',
   variant: 'v2',
-  brand: 'Сияние',
+  brand: 'Эпилайт',
   city: 'Вологда',
   siteUrl: 'https://epilyaciya.github.io/vologda/',
   metrikaId: 116422981,
