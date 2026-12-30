@@ -1,7 +1,7 @@
 window.SITE_CONFIG = {
   niche: 'epilyaciya',
   variant: 'v1',
-  brand: 'ЛазерЛайн',
+  brand: 'Эпилайт',
   city: 'Череповец',
   siteUrl: 'https://epilyaciya.github.io/cherepovets/',
   metrikaId: 116422981,
