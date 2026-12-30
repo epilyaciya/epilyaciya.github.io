@@ -1,7 +1,7 @@
 window.SITE_CONFIG = {
   niche: 'epilyaciya',
   variant: 'v4',
-  brand: 'Бархат',
+  brand: 'Эпилайт',
   city: 'Брянск',
   siteUrl: 'https://epilyaciya.github.io/bryansk/',
   metrikaId: 116422981,
