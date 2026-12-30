@@ -2,6 +2,22 @@
   'use strict';
 
   var cfg = window.SITE_CONFIG || {};
+  document.querySelectorAll('input[type="tel"]').forEach(function (input) {
+    input.addEventListener('input', function () {
+      var d = input.value.replace(/\D/g, '');
+      if (!d) { input.value = ''; return; }
+      if (d[0] === '8') d = '7' + d.slice(1);
+      if (d[0] !== '7') d = '7' + d;
+      d = d.slice(0, 11);
+      var out = '+7';
+      if (d.length > 1) out += ' (' + d.slice(1, 4);
+      if (d.length >= 4) out += ') ' + d.slice(4, 7);
+      if (d.length >= 7) out += '-' + d.slice(7, 9);
+      if (d.length >= 9) out += '-' + d.slice(9, 11);
+      input.value = out;
+    });
+  });
+
 
   if (!cfg.web3formsKey && cfg.forms && cfg.forms.accessKey) cfg.web3formsKey = cfg.forms.accessKey;
 
@@ -275,6 +291,7 @@
     var data = {
       name: (fd.get('name') || '').toString().trim(),
       contact: (fd.get('contact') || '').toString().trim(),
+      channel: (fd.get('channel') || '').toString().trim() || 'Позвонить',
       service: (fd.get('service') || '').toString().trim(),
       message: (fd.get('message') || '').toString().trim(),
       coupon: (fd.get('coupon') || '').toString().trim(),
@@ -289,13 +306,13 @@
     }
     if (!data.contact) {
       markInvalid(contactInput, true);
-      showMsg('err', 'Укажите телефон или e-mail для связи — без них мы не сможем подтвердить запись.');
+      showMsg('err', 'Укажите телефон для связи — без него мы не сможем подтвердить запись.');
       if (contactInput) contactInput.focus();
       return;
     }
-    if (!isValidContact(data.contact)) {
+    if (!isValidPhone(data.contact)) {
       markInvalid(contactInput, true);
-      showMsg('err', 'Проверьте контакт: нужен телефон (например, +7 900 000-00-00) или e-mail (например, name@mail.ru).');
+      showMsg('err', 'Проверьте телефон: нужен номер в формате +7 900 000-00-00.');
       if (contactInput) contactInput.focus();
       return;
     }
@@ -337,6 +354,7 @@
         from_name: 'Сайт студии «Эпилайт»',
         name: data.name,
         contact: data.contact,
+        channel: data.channel,
         service: data.service,
         message: data.message,
         coupon: data.coupon

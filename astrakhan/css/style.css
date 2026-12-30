@@ -505,3 +505,6 @@ body.wheel-locked { overflow: hidden; }
 .coupon-note { margin: 0; color: var(--accent); font-weight: 700; font-size: .88rem; }
 .dev-credit a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--muted); }
 .dev-credit a:hover { color: var(--accent); border-color: var(--accent); }
+
+/* Wheel: атрибут hidden должен скрывать кнопки (иначе .wheel-btn/inline-flex оставляет их видимыми) */
+.wheel-btn[hidden], .wheel-cta[hidden], .wheel-timer[hidden], .wheel-result[hidden] { display: none !important; }

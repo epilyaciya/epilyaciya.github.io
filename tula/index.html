@@ -425,9 +425,16 @@
               <input id="f-name" name="name" type="text" placeholder="Как к вам обращаться" required autocomplete="name">
             </div>
             <div class="field">
-              <label for="f-contact">Телефон или e-mail *</label>
-              <input id="f-contact" name="contact" type="text" placeholder="+7 900 000-00-00 или name@mail.ru" required inputmode="email" autocomplete="tel" aria-describedby="f-contact-hint">
-              <small class="field-hint" id="f-contact-hint">Обязательно телефон или e-mail — перезвоним или напишем.</small>
+              <label for="f-contact">Телефон *</label>
+              <input id="f-contact" name="contact" type="tel" placeholder="+7 900 000-00-00" required inputmode="tel" autocomplete="tel" aria-describedby="f-contact-hint">
+              <small class="field-hint" id="f-contact-hint">Только телефон — перезвоним или напишем в MAX.</small>
+            </div>
+            <div class="field">
+              <label for="f-channel">Как удобнее связаться</label>
+              <select id="f-channel" name="channel">
+                <option value="Позвонить">Позвонить</option>
+                <option value="Написать в MAX">Написать в MAX</option>
+              </select>
             </div>
             <div class="field">
               <label for="f-service">Что вас интересует</label>
