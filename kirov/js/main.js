@@ -314,7 +314,7 @@
     }
     if (!isValidPhone(data.contact)) {
       markInvalid(contactInput, true);
-      showMsg('err', 'Проверьте телефон: нужен номер в формате +7 900 000-00-00.');
+      showMsg('err', 'Проверьте телефон: нужен номер в формате +7 XXX XXX-XX-XX.');
       if (contactInput) contactInput.focus();
       return;
     }

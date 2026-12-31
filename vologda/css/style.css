@@ -222,3 +222,6 @@ input:focus, textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px r
 
 /* Wheel: атрибут hidden должен скрывать кнопки (иначе .wheel-btn/inline-flex оставляет их видимыми) */
 .wheel-btn[hidden], .wheel-cta[hidden], .wheel-timer[hidden], .wheel-result[hidden] { display: none !important; }
+
+.footer-links { display: flex; gap: 14px; flex-wrap: wrap; }
+.footer-links a { color: inherit; text-decoration: underline; }
